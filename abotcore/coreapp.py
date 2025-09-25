@@ -64,18 +64,18 @@ def create_app() -> FastAPI:
 
         with mutex:  # Prevent multiple workers conflicting with each other
             async with engine.begin() as conn:
-                logger.info("Creating/updating DB schema (if needed)...")
-                await asyncio.gather(
-                    *[
-                        conn.execute(
-                            CreateSchema(
-                                schema_mapping.get(schema_name, schema_name),
-                                if_not_exists=True,
-                            )
-                        )
-                        for schema_name in Base.metadata._schemas
-                    ]
-                )
+                # logger.info("Creating/updating DB schema (if needed)...")
+                # await asyncio.gather(
+                #     *[
+                #         conn.execute(
+                #             CreateSchema(
+                #                 schema_mapping.get(schema_name, schema_name),
+                #                 if_not_exists=True,
+                #             )
+                #         )
+                #         for schema_name in Base.metadata._schemas
+                #     ]
+                # )
                 logger.info("Creating/updating tables (if needed)...")
                 await conn.run_sync(Base.metadata.create_all)
 

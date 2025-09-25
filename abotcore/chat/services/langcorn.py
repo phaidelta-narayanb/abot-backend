@@ -95,6 +95,7 @@ class LangcornChatServer(BaseChatServer, arbitrary_types_allowed=True):
                 )
                 return self._map_response_to_message(response_message, chat_message)
             except httpx.ConnectError:
+                LOGGER.exception("Failed to connect to the Langcorn REST service (base url: `%s`):", client.base_url)
                 raise HTTPException(
                     500, detail="Failed to connect to the Langcorn REST service"
                 )
